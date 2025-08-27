@@ -1,0 +1,9 @@
+#ifndef COSMOPOLITAN_LIBC_CALLS_SIGWAIT_INTERNAL_H_
+#define COSMOPOLITAN_LIBC_CALLS_SIGWAIT_INTERNAL_H_
+#include "libc/calls/struct/sigset.h"
+COSMOPOLITAN_C_START_
+
+int sys_sigwait(const sigset_t *, int *);
+
+COSMOPOLITAN_C_END_
+#endif /* COSMOPOLITAN_LIBC_CALLS_SIGWAIT_INTERNAL_H_ */

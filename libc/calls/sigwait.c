@@ -17,6 +17,8 @@
 │ PERFORMANCE OF THIS SOFTWARE.                                                │
 ╚─────────────────────────────────────────────────────────────────────────────*/
 #include "libc/calls/sigtimedwait.h"
+#include "libc/calls/sigwait.internal.h"
+#include "libc/dce.h"
 
 /**
  * Waits for signal synchronously.
@@ -35,6 +37,8 @@
  */
 int sigwait(const sigset_t *mask, int *out_sig) {
   int sig;
+  if (IsXnu())
+    return sys_sigwait(mask, out_sig);
   if ((sig = sigtimedwait(mask, 0, 0)) == -1)
     return -1;
   if (out_sig)
